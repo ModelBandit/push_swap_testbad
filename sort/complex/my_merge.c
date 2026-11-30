@@ -1,4 +1,4 @@
-#include "../my_std.h"
+#include "../my_sort.h"
 #include <stdio.h>
 
 
@@ -61,7 +61,7 @@ void my_merge(List **list_a, List **list_b, int min, int max)
     int rot_count = 0;
     for(; i <= min+(max - min)/2 && j <= max;)
     {
-        stack_print(*list_a, *list_b);
+        // stack_print(*list_a, *list_b);
         if(count_compare() && left_p->num < right_p->num)
         {
             while((*list_a)->num != left_p->num)
@@ -122,3 +122,13 @@ void my_merge(List **list_a, List **list_b, int min, int max)
     // stack_print(*list_a, *list_a);
     // printf("e---min/max: %d / %d\n", min, max);
 }
+
+/* 결론
+가장 큰 병목: rot
+대상특정은 어렵지않음.
+다만 대상까지 접근 하기 위해서는 결국 rot에 의존해야하고
+앞의 기본 정렬과는 다르게 정렬된 노드도 아니다보니 현 리스트에 남겨두기도 애매함
+
+비교연산 자체는 nlogn에 근접하지만 rot를 돌다보니 다소 과하게 돌수밖에 없음
+퀵도 분할정복이라 크게 다르지 않을것
+*/

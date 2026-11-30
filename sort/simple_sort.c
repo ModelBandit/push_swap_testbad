@@ -1,4 +1,4 @@
-#include "../my_std.h"
+#include "my_sort.h"
 
 /* 조건 v2
 데이터 탐색은 next/prev로 가능

@@ -19,7 +19,8 @@ command/reverse_rotate.c\
 command/rotate.c\
 command/swap.c\
 sort/simple_sort.c\
-sort/complex_sort.c\
+sort/complex/my_merge.c\
+sort/complex/my_quick.c\
 subject_init.c\
 UI_util.c
 

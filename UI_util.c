@@ -19,7 +19,11 @@ int* build_number_array(size_t size)
         for(size_t j = i + 1; j < size; ++j)
         {
             if(nums[i] == nums[j])
+            {
                 nums[i] = RAND_VALUE; // 또 겹치면 뭐 안타까운거지
+                i = 0;
+                j = 0;
+            }
         }
     }
 

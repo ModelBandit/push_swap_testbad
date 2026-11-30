@@ -45,7 +45,9 @@
                 "data_structure/my_list.c",
                 "subject_init.c",
                 "sort/simple_sort.c",
-                "sort/complex_sort.c",
+                "sort/complex/my_merge.c",
+                "sort/complex/my_quick.c",
+                "UI_util.c",
                 "push_swap.a",
                 "-o",
                 "${fileDirname}/a.out"
