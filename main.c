@@ -45,9 +45,9 @@ int main(int argc, char **argv)
         // simple
         // bubble(&list_a);
         // selection(&list_a);
-        // insert(&list_a, &list_b);
+        insert(&list_a, &list_b);
         // my_merge(&list_a, &list_b, 0, count_node(list_a)-1);
-        my_quick(&list_a, &list_b, 0, count_node(list_a)-1);
+        // my_quick(&list_a, &list_b, 0, count_node(list_a)-1);
     }
     else
     {

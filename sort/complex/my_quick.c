@@ -8,16 +8,16 @@ void my_quick(List **list_a, List **list_b, int min, int max)
 {
     my_quick_part(list_a, list_b, min, max);
 
-    stack_print(*list_a, *list_b);
+    // stack_print(*list_a, *list_b);
 
     while((*list_a)->num > (*list_a)->prev->num)
         print_with_rotate(list_a, "ra");
     
-    stack_print(*list_a, *list_b);
+    // stack_print(*list_a, *list_b);
 }
 void my_quick_part(List **list_a, List **list_b, int min, int max)
 {
-    printf("min/max: %d / %d\n", min, max);
+    // printf("min/max: %d / %d\n", min, max);
 
     // 피봇. 흔히 중간값으로 잡으려고하지만 사실 큰 의미 없음. 그냥 빨리잡히거나 다루기 편한거 짚으면 됨
     List *pivot = *list_a; 
@@ -33,7 +33,7 @@ void my_quick_part(List **list_a, List **list_b, int min, int max)
     i = min;
     while(i <= max)
     {
-        stack_print(*list_a, *list_b);
+        // stack_print(*list_a, *list_b);
         if(count_compare() && pivot->num > (*list_a)->num)
         {
             printf("hit: %d > %d\n",pivot->num , (*list_a)->num);
@@ -45,7 +45,7 @@ void my_quick_part(List **list_a, List **list_b, int min, int max)
             print_with_rotate(list_a, "ra");
         }
         ++i;
-        stack_print(*list_a, *list_b);
+        // stack_print(*list_a, *list_b);
     }
     while((*list_a)->num != pivot->num)
     {
@@ -58,7 +58,7 @@ void my_quick_part(List **list_a, List **list_b, int min, int max)
     {
         print_with_push(list_a, list_b, "pa");
     }
-    stack_print(*list_a, *list_b);
+    // stack_print(*list_a, *list_b);
 
     if(b_len > 0)
         my_quick_part(list_a, list_b, 0, b_len);
@@ -68,3 +68,10 @@ void my_quick_part(List **list_a, List **list_b, int min, int max)
     else if(b_len + 2 < max - min)
         my_quick_part(list_a, list_b, b_len + 2, max - min);
 }
+
+/*퀵 정렬
+
+병합정렬에 비해서 정렬 도중에 정렬확정이 나는 노드가 발생함.
+그에따라 rot가 덜 발생함에 따라서 병목이 많이 줄어듬.
+다만 여전히 과제에서 제시하는 명세에 맞추기에는 약간 모자름
+*/

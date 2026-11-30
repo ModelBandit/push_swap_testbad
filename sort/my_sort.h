@@ -26,7 +26,11 @@ void insert(List **list_a, List **list_b);
 
 // complex
 /* 병합정렬
+선 분할 후 정렬
 */
-void my_merge(List **list_a, List **list_b, int min, int max);
+void my_merge(List **list_a, List **list_b, int min, int max);\
+/* 퀵정렬
+선 정렬 후 분할
+*/
 void my_quick(List **list_a, List **list_b, int min, int max);
 void my_quick_part(List **list_a, List **list_b, int min, int max);
