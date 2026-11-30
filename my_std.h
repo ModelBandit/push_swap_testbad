@@ -8,9 +8,9 @@
 #endif
 
 // 랜덤 배열 생성용
-#define NUM_ARR 5
-#define MY_RANDOM_RANGE 1000
-#define RAND_VALUE (rand() % MY_RANDOM_RANGE) - (MY_RANDOM_RANGE*0.5)
+#define NUM_ARR 100
+#define MY_RANDOM_RANGE 10000
+#define RAND_VALUE (rand() % MY_RANDOM_RANGE)
 
 // subject init
 int init(List **list_A, List **list_B, int argc, char **argv);

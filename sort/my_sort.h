@@ -34,3 +34,8 @@ void my_merge(List **list_a, List **list_b, int min, int max);\
 */
 void my_quick(List **list_a, List **list_b, int min, int max);
 void my_quick_part(List **list_a, List **list_b, int min, int max);
+
+
+void my_radix(List **list_a, List **list_b);
+// void radix_to_b(List **list_a, List **list_b, int digit);
+// void radix_to_a(List **list_a, List **list_b, int digit);
