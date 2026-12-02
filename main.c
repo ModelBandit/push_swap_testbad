@@ -37,11 +37,12 @@ int main(int argc, char **argv)
     }
     
     // 초기상태 체크용
-    // stack_print(list_a, list_b);
+    stack_print(list_a, list_b);
 
     // 대충 그냥 컴파일 때렸다는 뜻
     if(argc == 1)
     {
+        // int len = count_node(list_a)-1;
         // simple
         // bubble(&list_a);
         // selection(&list_a);
@@ -49,6 +50,7 @@ int main(int argc, char **argv)
         // my_merge(&list_a, &list_b, 0, count_node(list_a)-1);
         // my_quick(&list_a, &list_b, 0, count_node(list_a)-1);
         my_radix(&list_a, &list_b);
+        // radix_MSD(&list_a, &list_b, 0, len);
     }
     else
     {

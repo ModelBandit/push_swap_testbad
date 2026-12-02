@@ -14,19 +14,33 @@ void my_radix(List **list_a, List **list_b)
     // stack_print(*list_a, *list_b);
     while(digit <= 0b10000000000000)
     {
+        stack_print(*list_a, *list_b);
         i = 0;
         len = count_node(*list_b);
         while(i < len && *list_b != NULL)
         {
-            if(((*list_b)->num & digit) == digit)
+            if(count_compare() && ((*list_b)->num & digit) == digit)
                 print_with_push(list_a, list_b, "pa");
             else
                 print_with_rotate(list_b, "rb");
             ++i;
         }
-        while(*list_a != NULL)
-            print_with_push(list_b, list_a, "pb");
-        // stack_print(*list_a, *list_b);
+        i = 0;
+        len = count_node(*list_a);
+        stack_print(*list_a, *list_b);
+        while(i < len)
+        {
+            if(count_compare() && ((*list_a)->num & (~digit)) <= (digit << 1))
+            {
+                printf("%d %d", ((*list_a)->num & (~digit)), (digit << 1));
+                fflush(stdout);
+                print_with_push(list_b, list_a, "pb");
+            }
+            else
+                print_with_rotate(list_a, "ra");
+            ++i;
+        }
+        stack_print(*list_a, *list_b);
         digit = digit << 1;
     }
 
@@ -34,20 +48,73 @@ void my_radix(List **list_a, List **list_b)
         print_with_push(list_a, list_b, "pa");
     // stack_print(*list_a, *list_b);
 
-    List *cur = *list_a;
-    i = 0;
-    len = count_node(*list_a) - 1;
+    // List *cur = *list_a;
+    // i = 0;
+    // len = count_node(*list_a) - 1;
 
-    while(i < len)
+    stack_print(*list_a, *list_b);
+    // while(i < len)
+    // {
+    //     if(cur->num > cur->next->num)
+    //     {
+    //         printf("err\n");
+    //         exit(0);
+    //     }
+    //     cur = cur->next;
+    //     ++i;
+    // }
+}
+
+void radix_MSD(List **list_a, List **list_b, int min, int max)
+{
+    radix_MSD_core(list_a, list_b, min, max, 0b10000000000000);
+
+    // stack_print(*list_a, *list_b);
+
+    while((*list_a)->num > (*list_a)->prev->num)
+        print_with_rotate(list_a, "ra");
+    
+}
+
+void radix_MSD_core(List **list_a, List **list_b, int min, int max, int digit)
+{
+    if(digit <= 0)
+        return;
+    // digit = 0b10000000000000;
+    int i = 0;
+    while(i <= max)
     {
-        if(cur->num > cur->next->num)
+        // stack_print(*list_a, *list_b);
+        if(count_compare() && (digit & (*list_a)->num) == digit)
         {
-            printf("err\n");
-            exit(0);
+            printf("hit: %d & %d\n",digit , (*list_a)->num);
+            print_with_push(list_b, list_a, "pb");
         }
-        cur = cur->next;
+        else
+        {
+            printf("miss: %d & %d\n",digit , (*list_a)->num);
+            print_with_rotate(list_a, "ra");
+        }
         ++i;
+        // stack_print(*list_a, *list_b);
     }
+
+    int b_len = 0;
+    while(*list_b != NULL)
+    {
+        print_with_push(list_a, list_b, "pa");
+        ++b_len;
+    }
+
+    if(b_len > 1)
+        --b_len;
+
+    radix_MSD_core(list_a, list_b, 0, b_len, digit >> 1);
+
+    if(b_len == 1 && b_len + 1 < max - min)
+        radix_MSD_core(list_a, list_b, b_len + 1, max - min, digit >> 1);
+    else if(b_len + 2 < max - min)
+        radix_MSD_core(list_a, list_b, b_len + 2, max - min, digit >> 1);
 }
 
 // void radix_to_b(List **list_a, List **list_b, int digit)
