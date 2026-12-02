@@ -35,7 +35,7 @@ void my_merge(List **list_a, List **list_b, int min, int max);\
 void my_quick(List **list_a, List **list_b, int min, int max);
 void my_quick_part(List **list_a, List **list_b, int min, int max);
 
-
+// 선택적 반환 추가된 버전
 void my_radix(List **list_a, List **list_b);
 
 // 미완

@@ -22,7 +22,7 @@ int main(int argc, char **argv)
     if(argc == 1)
     {
         list_a = build_List(build_number_array(NUM_ARR), NUM_ARR);
-        // int num_arr[] = {1,8,6,9,7,0,2,4,5,3};
+        // int num_arr[] = {1,2,3,0,5};
         // int *nums = malloc(sizeof(int) * NUM_ARR);
         // for(int i = 0; i < NUM_ARR; ++i)
         // {
@@ -47,8 +47,8 @@ int main(int argc, char **argv)
         // bubble(&list_a);
         // selection(&list_a);
         // insert(&list_a, &list_b);
-        // my_merge(&list_a, &list_b, 0, count_node(list_a)-1);
-        // my_quick(&list_a, &list_b, 0, count_node(list_a)-1);
+        // my_merge(&list_a, &list_b, 0, len);
+        // my_quick(&list_a, &list_b, 0, len);
         my_radix(&list_a, &list_b);
         // radix_MSD(&list_a, &list_b, 0, len);
     }
