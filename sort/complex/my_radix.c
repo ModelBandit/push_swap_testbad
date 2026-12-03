@@ -24,9 +24,17 @@ void my_radix(List **list_a, List **list_b)
                 print_with_rotate(list_b, "rb");
             ++i;
         }
-        while(*list_a != NULL)
-            print_with_push(list_b, list_a, "pb");
-        // stack_print(*list_a, *list_b);
+        i = 0;
+        len = count_node(*list_a);
+        while(i < len)
+        {
+            if(((*list_a)->num & (digit << 1)) != (digit << 1))
+                print_with_push(list_b, list_a, "pb");
+            else
+                print_with_rotate(list_a, "ra");
+            ++i;
+        }
+        stack_print(*list_a, *list_b);
         digit = digit << 1;
     }
 
@@ -39,16 +47,16 @@ void my_radix(List **list_a, List **list_b)
     len = count_node(*list_a) - 1;
 
     stack_print(*list_a, *list_b);
-    // while(i < len)
-    // {
-    //     if(cur->num > cur->next->num)
-    //     {
-    //         printf("err\n");
-    //         exit(0);
-    //     }
-    //     cur = cur->next;
-    //     ++i;
-    // }
+    while(i < len)
+    {
+        if(cur->num > cur->next->num)
+        {
+            printf("err\n");
+            exit(0);
+        }
+        cur = cur->next;
+        ++i;
+    }
 }
 
 void radix_MSD(List **list_a, List **list_b, int min, int max)
