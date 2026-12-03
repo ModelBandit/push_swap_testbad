@@ -11,18 +11,34 @@ void my_radix(List **list_a, List **list_b)
     int i;
     int len;
     int digit = 0b00000000000001;
+    List *cur;
     // stack_print(*list_a, *list_b);
     while(digit <= 0b10000000000000)
     {
         i = 0;
         len = count_node(*list_b);
-        while(i < len && *list_b != NULL)
+
+        i = 0;
+        cur = *list_b;
+        while(i < len)
         {
-            if(((*list_b)->num & digit) == digit)
-                print_with_push(list_a, list_b, "pa");
+            if((cur->num & digit) == digit)
+                break;
             else
-                print_with_rotate(list_b, "rb");
+                cur = cur->next;
             ++i;
+        }
+        if(i < len)
+        {
+            i = 0;
+            while(i < len && *list_b != NULL)
+            {
+                if(((*list_b)->num & digit) == digit)
+                    print_with_push(list_a, list_b, "pa");
+                else
+                    print_with_rotate(list_b, "rb");
+                ++i;
+            }
         }
         i = 0;
         len = count_node(*list_a);
@@ -42,7 +58,7 @@ void my_radix(List **list_a, List **list_b)
         print_with_push(list_a, list_b, "pa");
     // stack_print(*list_a, *list_b);
 
-    List *cur = *list_a;
+    cur = *list_a;
     i = 0;
     len = count_node(*list_a) - 1;
 
