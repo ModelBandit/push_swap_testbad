@@ -37,9 +37,5 @@ void my_quick_part(List **list_a, List **list_b, int min, int max);
 
 // 선택적 반환 추가된 버전
 void my_radix(List **list_a, List **list_b);
-
-// 미완
-void radix_MSD(List **list_a, List **list_b, int min, int max);
-void radix_MSD_core(List **list_a, List **list_b, int min, int max, int digit);
 // void radix_to_b(List **list_a, List **list_b, int digit);
 // void radix_to_a(List **list_a, List **list_b, int digit);

@@ -14,33 +14,19 @@ void my_radix(List **list_a, List **list_b)
     // stack_print(*list_a, *list_b);
     while(digit <= 0b10000000000000)
     {
-        stack_print(*list_a, *list_b);
         i = 0;
         len = count_node(*list_b);
         while(i < len && *list_b != NULL)
         {
-            if(count_compare() && ((*list_b)->num & digit) == digit)
+            if(((*list_b)->num & digit) == digit)
                 print_with_push(list_a, list_b, "pa");
             else
                 print_with_rotate(list_b, "rb");
             ++i;
         }
-        i = 0;
-        len = count_node(*list_a);
-        stack_print(*list_a, *list_b);
-        while(i < len)
-        {
-            if(count_compare() && ((*list_a)->num & (~digit)) <= (digit << 1))
-            {
-                printf("%d %d", ((*list_a)->num & (~digit)), (digit << 1));
-                fflush(stdout);
-                print_with_push(list_b, list_a, "pb");
-            }
-            else
-                print_with_rotate(list_a, "ra");
-            ++i;
-        }
-        stack_print(*list_a, *list_b);
+        while(*list_a != NULL)
+            print_with_push(list_b, list_a, "pb");
+        // stack_print(*list_a, *list_b);
         digit = digit << 1;
     }
 
@@ -48,9 +34,9 @@ void my_radix(List **list_a, List **list_b)
         print_with_push(list_a, list_b, "pa");
     // stack_print(*list_a, *list_b);
 
-    // List *cur = *list_a;
-    // i = 0;
-    // len = count_node(*list_a) - 1;
+    List *cur = *list_a;
+    i = 0;
+    len = count_node(*list_a) - 1;
 
     stack_print(*list_a, *list_b);
     // while(i < len)
@@ -78,28 +64,7 @@ void radix_MSD(List **list_a, List **list_b, int min, int max)
 
 void radix_MSD_core(List **list_a, List **list_b, int min, int max, int digit)
 {
-    if(digit == 0b0)
-        return;
-    // digit = 0b10000000000000;
     int i = 0;
-    while(i <= max)
-    {
-        // stack_print(*list_a, *list_b);
-        if(count_compare() && (digit & (*list_a)->num) == digit)
-        {
-            printf("hit: %d & %d\n",digit , (*list_a)->num);
-            print_with_push(list_b, list_a, "pb");
-        }
-        else
-        {
-            printf("miss: %d & %d\n",digit , (*list_a)->num);
-            print_with_rotate(list_a, "ra");
-        }
-        ++i;
-        // stack_print(*list_a, *list_b);
-    }
-
-    i = 0;
     int b_len = count_node(*list_b) - 1;
     stack_print(*list_a, *list_b);
     while(i <= b_len)
