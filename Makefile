@@ -22,6 +22,7 @@ sort/simple_sort.c\
 sort/complex/my_merge.c\
 sort/complex/my_quick.c\
 sort/complex/my_radix.c\
+sort/complex/my_heap.c\
 subject_init.c\
 UI_util.c
 
