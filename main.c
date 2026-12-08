@@ -37,7 +37,7 @@ int main(int argc, char **argv)
     }
     
     // 초기상태 체크용
-    // stack_print(list_a, list_b);
+    stack_print(list_a, list_b);
 
     // 대충 그냥 컴파일 때렸다는 뜻
     if(argc == 1)
@@ -49,8 +49,9 @@ int main(int argc, char **argv)
         // insert(&list_a, &list_b);
         // my_merge(&list_a, &list_b, 0, len);
         // my_quick(&list_a, &list_b, 0, len);
-        my_radix(&list_a, &list_b);
+        // my_radix(&list_a, &list_b);
         // radix_MSD(&list_a, &list_b, 0, len);
+        my_heap(&list_a, &list_b);
     }
     else
     {

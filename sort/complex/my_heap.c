@@ -8,18 +8,17 @@ void my_heap(List **list_a, List **list_b)
 {
     if(*list_a == NULL)
         return;
+    stack_print(*list_a, *list_b);
 
+    print_with_push(list_b, list_a, "pb");
     int len = count_node(*list_b);
-    // if(len == 0)
-    // {
-    //     print_with_push(list_b, list_a, "pb");
-    // }
-    if(len <= 1)
+    // 첫 둘은 같은 플로우로 굴릴 수 있음
+    if(len <= 2)
     {
-        print_with_push(list_b, list_a, "pb");
         if((*list_b)->num < (*list_b)->next->num)
             print_with_rotate(list_b, "rb"); // 스왑이나 로테나 크게 중요하지 않음
     }
+    // 여기부터는 최소 3개짜리. 중심노드 위치가 n번이라 칠때 리프로 2n+1, 2n+2와 비교하여 정렬함.
     else
     {
         int depth = 0; // 깊이 측정
@@ -27,10 +26,11 @@ void my_heap(List **list_a, List **list_b)
         while(width < len)
         {
             ++depth;
-            width *= 2;
+            width = width + (width * 2); // 어디 쓰기보단 len으로 깊이 측정 하려고 필요한 것
         }
 
-        print_with_push(list_b, list_a, "pb");
+        stack_print(*list_a, *list_b);
+        // depth가 1이면 0만 정렬되면 됨. 즉 depth가 n이면 n - 1에 해당하는 깊이만 정렬하면 됨
         rebuild_heap(list_b, list_a, 0, depth - 1);
     }
 
@@ -46,18 +46,121 @@ void my_heap(List **list_a, List **list_b)
         depth *= 2;
     }
 */
-// B, A, 2
+
+// B, A, 0, n-1
 void rebuild_heap(List **dst, List **src, int cur_depth, int max_depth)
 {
+    stack_print(*src, *dst);
+    // 2(n)depth라면 1까지라 0, 1 (< n) 만 동작하면 됨
+    // 추가로 가장 높은 depth에서 낮은쪽부터 정렬을 시작함
     if(cur_depth < max_depth)
         rebuild_heap(dst, src, cur_depth + 1, max_depth);
 
+    // 밖에서 하면 깔끔하겠지만 너무 헷갈리니 분리해서 다시 처리중
+    int len = count_node(*dst);
     int i = 0;
-    int gap = 0;
-    while(i < cur_depth)
+    int prev_index = 0;
+    int leaf_pos = 0; // 같은 depth를 가진 모든 노드를 순회해야해서 필요함.
+    int width = 1;
+    while(i <= cur_depth)
     {
+        len -= width;
+        prev_index += leaf_pos;
+        leaf_pos = 0;
+        while(leaf_pos < width)
+        {
+            print_with_rotate(dst, "rb");
+            ++leaf_pos;
+        }
+        width *= 2;
         ++i;
     }
+
+    width /= 2;
+    if(width  < 1)
+        width = 1;
+
+    List *left;
+    List *right;
+    i = 0;
+    while(len > 0)
+    {
+        left = (*dst)->next;
+        right = (*dst)->next->next;
+        i = len;
+        // ---
+        /* TODO
+        노드가 4개일때 depth는 2지만 리프는 1번 노드가 가지게 됨.
+        게다가 리프도 하나만 가지게 되기 때문에 이것에 대한 처리가 필요함
+        */
+        while(i > 0)
+        {
+            left = left->next;
+            if(i > 1)
+                right = right->next;
+            else
+                right = NULL;
+            i -= 2;
+        }
+        // ---
+
+        if(right != NULL && left->num > right->num)
+        {
+            List *temp = left;
+            left = right;
+            right = temp;
+        }
+        if((*dst)->num < left->num) // center의 리프 중 작은쪽과 비교
+        {
+            stack_print(*src, *dst);
+            print_with_push(src, dst, "pa"); 
+            i = 0;
+            while((*dst)->num == left->num)
+            {
+                print_with_rotate(dst, "rb");
+                ++i;
+            }
+            print_with_push(src, dst, "pa"); 
+            print_with_swap(*src, "sa");
+            print_with_push(dst, src, "pb");
+            while(0 < i)
+            {
+                print_with_reverse_rotate(dst, "rrb");
+                --i;
+            }
+            print_with_push(dst, src, "pb");
+            stack_print(*src, *dst);
+        }
+        if(right != NULL && (*dst)->num > right->num) // center의 리프 중 큰쪽과 비교
+        {
+            stack_print(*src, *dst);
+            print_with_push(src, dst, "pa"); 
+            i = 0;
+            while((*dst)->num == right->num)
+            {
+                print_with_rotate(dst, "rb");
+                ++i;
+            }
+            stack_print(*src, *dst);
+            print_with_push(src, dst, "pa"); 
+            print_with_swap(*src, "sa");
+            print_with_push(dst, src, "pb");
+            while(0 < i)
+            {
+                print_with_reverse_rotate(dst, "rrb");
+                --i;
+            }
+            stack_print(*src, *dst);
+            print_with_push(dst, src, "pb");
+            stack_print(*src, *dst);
+        }
+        print_with_rotate(dst, "rb");
+
+        len -= 2 * prev_index;
+        ++prev_index;
+    }
+    print_with_reverse_rotate(dst, "rrb");
+    stack_print(*src, *dst);
 }
 /*
 
