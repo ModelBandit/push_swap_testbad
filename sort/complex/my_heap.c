@@ -2,7 +2,11 @@
 #include "../../my_std.h" // stack print
 #include "../my_sort.h"
 
-
+/*
+현재 depth가 늘어남에 따라서 left, right가 더 밀리는 현상이 구현되지 않아
+depth1까지만 돌아가는 상태
+ps 코드정리 필요함
+*/
 // A, B, 0, 1
 void my_heap(List **list_a, List **list_b)
 {
@@ -21,6 +25,7 @@ void my_heap(List **list_a, List **list_b)
     // 여기부터는 최소 3개짜리. 중심노드 위치가 n번이라 칠때 리프로 2n+1, 2n+2와 비교하여 정렬함.
     else
     {
+        print_with_rotate(list_b, "rb"); // 힙정렬에서 새로 추가된 노드는 leaf의 좌측부터 채워짐
         int depth = 0; // 깊이 측정
         int width = 1; // 넓이
         while(width < len)
@@ -62,14 +67,13 @@ void rebuild_heap(List **dst, List **src, int cur_depth, int max_depth)
     int prev_index = 0;
     int leaf_pos = 0; // 같은 depth를 가진 모든 노드를 순회해야해서 필요함.
     int width = 1;
-    while(i <= cur_depth)
+    while(width < len)
     {
         len -= width;
         prev_index += leaf_pos;
         leaf_pos = 0;
         while(leaf_pos < width)
         {
-            print_with_rotate(dst, "rb");
             ++leaf_pos;
         }
         width *= 2;
@@ -87,20 +91,20 @@ void rebuild_heap(List **dst, List **src, int cur_depth, int max_depth)
     {
         left = (*dst)->next;
         right = (*dst)->next->next;
-        i = len;
         // ---
         /* TODO
         노드가 4개일때 depth는 2지만 리프는 1번 노드가 가지게 됨.
         게다가 리프도 하나만 가지게 되기 때문에 이것에 대한 처리가 필요함
         */
-        while(i > 0)
+        while(len > 0)
         {
             left = left->next;
-            if(i > 1)
+            if(len % 2 == 0)
                 right = right->next;
             else
                 right = NULL;
-            i -= 2;
+            len -= 2;
+            
         }
         // ---
 
@@ -120,7 +124,7 @@ void rebuild_heap(List **dst, List **src, int cur_depth, int max_depth)
                 print_with_rotate(dst, "rb");
                 ++i;
             }
-            print_with_push(src, dst, "pa"); 
+            print_with_push(src, dst, "pa");
             print_with_swap(*src, "sa");
             print_with_push(dst, src, "pb");
             while(0 < i)
@@ -154,12 +158,10 @@ void rebuild_heap(List **dst, List **src, int cur_depth, int max_depth)
             print_with_push(dst, src, "pb");
             stack_print(*src, *dst);
         }
-        print_with_rotate(dst, "rb");
 
         len -= 2 * prev_index;
         ++prev_index;
     }
-    print_with_reverse_rotate(dst, "rrb");
     stack_print(*src, *dst);
 }
 /*
