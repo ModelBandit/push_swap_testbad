@@ -9,6 +9,42 @@
 문제: rot swap이나 pop push로 컨트롤해야되다보니 교환이 번거로움
 */
 
+void insert(List **list_a, List **list_b)
+{
+    int rot_count;
+
+    // 일단 빈칸 찾아서 옮기고 보는건데 처음에는 든게 없어서 하나 넣음
+    // 컨셉에 따라서 b는 반드시 정렬된 List로 구성됨.
+    print_with_push(list_b, list_a, "pb");
+    while(*list_a != NULL)
+    {
+        // stack_print(*list_a, *list_b);
+        // 최대 rot 횟수 제한
+        rot_count = count_node(*list_b) - 1;
+        while(rot_count >= 0)
+        {
+            // list_a 와 list_b의 각 HEAD를 비교하여 a의 값이 크면 반복문 종료
+            if(count_compare() && (*list_a)->num > (*list_b)->num)
+                break;
+            // rot를 돌며 a의 HEAD가 B에 안맞는다면 B의 크기만큼 순회함.
+            print_with_rotate(list_b, "rb");
+            --rot_count;
+        }
+        // 싹 돌았다면(아니면 적당한 위치에서 break에 걸렸다면) b값 추가
+        print_with_push(list_b, list_a, "pb");
+        // 현 HEAD의 next, prev 전부 작은 값이다 == 현 HEAD가 가장 크다
+        while((*list_b)->num < (*list_b)->next->num
+           || (*list_b)->num < (*list_b)->prev->num)
+            print_with_rotate(list_b, "rb");// 그런 HEAD가 될때까지 rot 반복
+
+        // stack_print(*list_a, *list_b);
+    }
+
+    // B에 HEAD가 큰걸로 정렬했으니 A로 옮긴다. 구조 특성상 큰 순에서 작은 순으로 정렬됨
+    while(*list_b != NULL)
+        print_with_push(list_a, list_b, "pa");
+}
+
 void bubble(List **list_a)
 {
     int len = count_node(*list_a) - 1;
@@ -118,38 +154,3 @@ void selection(List **list_a)
     }
 }
 
-void insert(List **list_a, List **list_b)
-{
-    int rot_count;
-
-    // 일단 빈칸 찾아서 옮기고 보는건데 처음에는 든게 없어서 하나 넣음
-    // 컨셉에 따라서 b는 반드시 정렬된 List로 구성됨.
-    print_with_push(list_b, list_a, "pb");
-    while(*list_a != NULL)
-    {
-        // stack_print(*list_a, *list_b);
-        // 최대 rot 횟수 제한
-        rot_count = count_node(*list_b) - 1;
-        while(rot_count >= 0)
-        {
-            // list_a 와 list_b의 각 HEAD를 비교하여 a의 값이 크면 반복문 종료
-            if(count_compare() && (*list_a)->num > (*list_b)->num)
-                break;
-            // rot를 돌며 a의 HEAD가 B에 안맞는다면 B의 크기만큼 순회함.
-            print_with_rotate(list_b, "rb");
-            --rot_count;
-        }
-        // 싹 돌았다면(아니면 적당한 위치에서 break에 걸렸다면) b값 추가
-        print_with_push(list_b, list_a, "pb");
-        // 현 HEAD의 next, prev 전부 작은 값이다 == 현 HEAD가 가장 크다
-        while((*list_b)->num < (*list_b)->next->num
-           || (*list_b)->num < (*list_b)->prev->num)
-            print_with_rotate(list_b, "rb");// 그런 HEAD가 될때까지 rot 반복
-
-        // stack_print(*list_a, *list_b);
-    }
-
-    // B에 HEAD가 큰걸로 정렬했으니 A로 옮긴다. 구조 특성상 큰 순에서 작은 순으로 정렬됨
-    while(*list_b != NULL)
-        print_with_push(list_a, list_b, "pa");
-}
