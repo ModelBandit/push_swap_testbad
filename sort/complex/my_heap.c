@@ -67,26 +67,26 @@ void rebuild_heap(List **dst, List **src, int cur_depth, int max_depth)
     int prev_index = 0;
     int leaf_pos = 0; // 같은 depth를 가진 모든 노드를 순회해야해서 필요함.
     int width = 1;
-    while(width < len)
+    int rot_count = 0; // 예비. 회전횟수 기록 후 함수 종료시 이전상태로 되돌림
+    while(len - (width * 2) > 0)
     {
         len -= width;
         prev_index += leaf_pos;
         leaf_pos = 0;
-        while(leaf_pos < width)
+        i = 0;
+        while(i < cur_depth)
         {
+            print_with_rotate(dst, "rb");
+            ++rot_count;
             ++leaf_pos;
+            ++i;
         }
         width *= 2;
-        ++i;
     }
-
-    width /= 2;
-    if(width  < 1)
-        width = 1;
+    len -= width;
 
     List *left;
     List *right;
-    i = 0;
     while(len > 0)
     {
         left = (*dst)->next;
@@ -95,16 +95,18 @@ void rebuild_heap(List **dst, List **src, int cur_depth, int max_depth)
         /* TODO
         노드가 4개일때 depth는 2지만 리프는 1번 노드가 가지게 됨.
         게다가 리프도 하나만 가지게 되기 때문에 이것에 대한 처리가 필요함
+        -> 예비처리로 2씩 까서 정리
+        
         */
+        i = 0;
         while(len > 0)
         {
             left = left->next;
-            if(len % 2 == 0)
+            if(len >= 2)
                 right = right->next;
             else
                 right = NULL;
             len -= 2;
-            
         }
         // ---
 
@@ -118,20 +120,25 @@ void rebuild_heap(List **dst, List **src, int cur_depth, int max_depth)
         {
             stack_print(*src, *dst);
             print_with_push(src, dst, "pa"); 
+            // stack_print(*src, *dst);
             i = 0;
-            while((*dst)->num == left->num)
+            while((*dst)->num != left->num)
             {
                 print_with_rotate(dst, "rb");
+                // stack_print(*src, *dst);
                 ++i;
             }
+            // stack_print(*src, *dst);
             print_with_push(src, dst, "pa");
             print_with_swap(*src, "sa");
             print_with_push(dst, src, "pb");
+            // stack_print(*src, *dst);
             while(0 < i)
             {
                 print_with_reverse_rotate(dst, "rrb");
                 --i;
             }
+            stack_print(*src, *dst);
             print_with_push(dst, src, "pb");
             stack_print(*src, *dst);
         }
@@ -140,7 +147,7 @@ void rebuild_heap(List **dst, List **src, int cur_depth, int max_depth)
             stack_print(*src, *dst);
             print_with_push(src, dst, "pa"); 
             i = 0;
-            while((*dst)->num == right->num)
+            while((*dst)->num != right->num)
             {
                 print_with_rotate(dst, "rb");
                 ++i;
@@ -161,6 +168,11 @@ void rebuild_heap(List **dst, List **src, int cur_depth, int max_depth)
 
         len -= 2 * prev_index;
         ++prev_index;
+    }
+    while(rot_count > 0)
+    {
+        print_with_reverse_rotate(dst, "rrb");
+        --rot_count;
     }
     stack_print(*src, *dst);
 }

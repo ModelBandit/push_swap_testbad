@@ -75,12 +75,12 @@ void my_radix(List **list_a, List **list_b)
     }
 }
 
-void radix_MSD(List **list_a, List **list_b, int min, int max)
+void radix_MSD(List **list_a, List **list_b)
 {
     while(*list_a != NULL)
         print_with_push(list_b, list_a, "pb");
 
-    radix_MSD_core(list_a, list_b, min, max, 0b10000);
+    // radix_MSD_core(list_a, list_b, min, max, 0b10000);
 
     // stack_print(*list_a, *list_b);
     // 0b10000000000000
