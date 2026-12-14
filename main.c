@@ -51,7 +51,8 @@ int main(int argc, char **argv)
         // my_quick(&list_a, &list_b, 0, len);
         // my_radix(&list_a, &list_b);
         // radix_MSD(&list_a, &list_b);
-        my_heap(&list_a, &list_b);
+        // my_heap(&list_a, &list_b);
+        mechakucha(&list_a, &list_b);
     }
     else
     {

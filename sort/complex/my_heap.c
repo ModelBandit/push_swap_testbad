@@ -85,6 +85,7 @@ void rebuild_heap(List **dst, List **src, int cur_depth, int max_depth)
     }
     len -= width;
 
+    // 해당 플로우 점검 필요함.
     List *left;
     List *right;
     while(len > 0)

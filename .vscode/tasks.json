@@ -49,13 +49,14 @@
                 "sort/complex/my_quick.c",
                 "sort/complex/my_radix.c",
                 "sort/complex/my_heap.c",
+                "sort/mechakucha.c",
                 "UI_util.c",
                 "push_swap.a",
                 "-o",
-                "${fileDirname}/a.out"
+                "${workspaceFolder}/push_swap"
             ],
             "options": {
-                "cwd": "${fileDirname}"
+                "cwd": "${workspaceFolder}"
             },
             "problemMatcher": [
                 "$gcc"

@@ -44,3 +44,6 @@ void radix_MSD_core(List **list_a, List **list_b, int min, int max, int digit);
 
 void my_heap(List **list_a, List **list_b);
 void rebuild_heap(List **dst, List **src, int cur_depth, int max_depth);
+
+
+void mechakucha(List **list_a, List **list_b);
