@@ -42,17 +42,17 @@ int main(int argc, char **argv)
     // 대충 그냥 컴파일 때렸다는 뜻
     if(argc == 1)
     {
-        // int len = count_node(list_a)-1;
+        int len = count_node(list_a)-1;
         // simple
         // bubble(&list_a);
         // selection(&list_a);
         // insert(&list_a, &list_b);
         // my_merge(&list_a, &list_b, 0, len);
-        // my_quick(&list_a, &list_b, 0, len);
+        my_quick(&list_a, &list_b, 0, len);
         // my_radix(&list_a, &list_b);
         // radix_MSD(&list_a, &list_b);
         // my_heap(&list_a, &list_b);
-        mechakucha(&list_a, &list_b);
+        // mechakucha(&list_a, &list_b);
     }
     else
     {
