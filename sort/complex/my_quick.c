@@ -4,7 +4,7 @@
 #include <stdio.h>
 
 // merge와의 차이. 선분할 후정렬과 선정렬 후분할
-void my_quick(List **list_a, List **list_b, int min, int max)
+void my_quick(List **list_a, List **list_b, int max)
 {
     my_quick_a(list_a, list_b, max);
 
