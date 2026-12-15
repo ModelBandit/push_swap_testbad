@@ -63,4 +63,18 @@ commands: 15726
 
 병합: 비교연산은 적음. 다만 3depth부터 연속된 노드에 접근하지 못하다보니 과도한 rot로 병목이 발생함.
 
-##### 퀵
+##### 퀵 base
+compare: 722
+push: 652
+swap: 0
+rot_rrot: 7457
+commands: 8109
+
+##### 퀵 improve
+compare: 818
+push: 552
+swap: 7
+rot_rrot: 1146
+commands: 1705
+
+퀵: 뭔가 잘못나오는데 기억도 안나서 되새길겸 고쳤는데 예전에 한거랑 다르긴한데 고쳤고 더 나아졌다.
