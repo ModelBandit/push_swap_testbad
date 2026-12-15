@@ -202,3 +202,19 @@ void clear_list(List **list)
     free(*list);
     *list = NULL;
 }
+
+void isErr(List *head, int len)
+{
+    List *cur = head;
+    int i = 0;
+    while(i < len - 1)
+    {
+        if(cur->num > cur->next->num)
+        {
+            printf("ERR\n");
+            exit(EXIT_FAILURE);
+        }
+        cur = cur->next;
+        ++i;
+    }
+}

@@ -38,17 +38,17 @@ int main(int argc, char **argv)
     
     // 초기상태 체크용
     stack_print(list_a, list_b);
+    int len = count_node(list_a);
 
     // 대충 그냥 컴파일 때렸다는 뜻
     if(argc == 1)
     {
-        int len = count_node(list_a)-1;
         // simple
         // bubble(&list_a);
         // selection(&list_a);
         // insert(&list_a, &list_b);
-        // my_merge(&list_a, &list_b, 0, len);
-        my_quick(&list_a, &list_b, 0, len);
+        // my_merge(&list_a, &list_b, 0, len - 1);
+        my_quick(&list_a, &list_b, 0, len - 1);
         // my_radix(&list_a, &list_b);
         // radix_MSD(&list_a, &list_b);
         // my_heap(&list_a, &list_b);
@@ -63,7 +63,7 @@ int main(int argc, char **argv)
     stack_print(list_a, list_b);
     // 명령어 호출 횟수 카운터
     print_count();
-
+    isErr(list_a, len);
     // 메모리 해제
     clear_list(&list_a);
     clear_list(&list_b);

@@ -71,10 +71,10 @@ rot_rrot: 7457
 commands: 8109
 
 ##### 퀵 improve
-compare: 818
-push: 552
-swap: 7
-rot_rrot: 1146
-commands: 1705
+compare: 893
+push: 630
+swap: 11
+rot_rrot: 1233
+commands: 1874
 
-퀵: 뭔가 잘못나오는데 기억도 안나서 되새길겸 고쳤는데 예전에 한거랑 다르긴한데 고쳤고 더 나아졌다.
+퀵: 뭔가 잘못나오는데 기억도 안나서 되새길겸 고쳤는데 예전에 한거랑 다르긴한데 고쳤다.
