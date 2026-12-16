@@ -6,9 +6,9 @@
 #define SPLIT 3
 
 // merge와의 차이. 선분할 후정렬과 선정렬 후분할
-void my_quick(List **list_a, List **list_b, int min, int max)
+void my_quick(List **list_a, List **list_b, int max)
 {
-    my_quick_part(list_a, list_b, min, max);
+    my_quick_part(list_a, list_b, max);
     // my_quick_part_old(list_a, list_b, min, max);
 
     // stack_print(*list_a, *list_b);
@@ -18,10 +18,10 @@ void my_quick(List **list_a, List **list_b, int min, int max)
     
     // stack_print(*list_a, *list_b);
 }
-void my_quick_part(List **list_a, List **list_b, int min, int max)
+void my_quick_part(List **list_a, List **list_b, int max)
 {
-    printf("min/max: %d / %d\n", min, max);
-    if(max - min == 1)
+    printf("max: %d\n", max);
+    if(max == 1)
     {
         if((*list_a)->num > (*list_a)->next->num)
             print_with_swap(*list_a, "sa");
@@ -29,7 +29,7 @@ void my_quick_part(List **list_a, List **list_b, int min, int max)
         print_with_rotate(list_a, "ra");
         return;
     }
-    else if(min >= max)
+    else if(3 >= max)
     {
         print_with_rotate(list_a, "ra");
         return;
@@ -55,7 +55,7 @@ void my_quick_part(List **list_a, List **list_b, int min, int max)
     print_with_rotate(list_a, "ra");
 
     stack_print(*list_a, *list_b);
-    i = min;
+    i = 0;
     while(i <= max-3)
     {
         // stack_print(*list_a, *list_b);
@@ -110,7 +110,7 @@ void my_quick_part(List **list_a, List **list_b, int min, int max)
 
     // stack_print(*list_a, *list_b);
 
-    my_quick_part(list_a, list_b, min, min + sec1_len - 1);
+    my_quick_part(list_a, list_b, sec1_len - 1);
     if(pivot1->num == (*list_a)->num)
         print_with_rotate(list_a, "ra");
 
@@ -130,7 +130,7 @@ void my_quick_part(List **list_a, List **list_b, int min, int max)
     }
     // stack_print(*list_a, *list_b);
 
-    my_quick_part(list_a, list_b, min, min + sec2_len - 1);
+    my_quick_part(list_a, list_b, sec2_len - 1);
     if(pivot2->num == (*list_a)->num)
         print_with_rotate(list_a, "ra");
 
@@ -150,14 +150,14 @@ void my_quick_part(List **list_a, List **list_b, int min, int max)
     }
     // stack_print(*list_a, *list_b);
 
-    my_quick_part(list_a, list_b, min, min + sec3_len - 1);
+    my_quick_part(list_a, list_b, sec3_len - 1);
     if(pivot3->num == (*list_a)->num)
         print_with_rotate(list_a, "ra");
 
     // stack_print(*list_a, *list_b);
 
-    if(min + sec1_len + sec2_len + sec3_len < max)
-        my_quick_part(list_a, list_b, min + sec1_len + sec2_len + sec3_len + 3, max);
+    if(0 < max - (sec1_len + sec2_len + sec3_len + 3))
+        my_quick_part(list_a, list_b, max - (sec1_len + sec2_len + sec3_len + 3));
 }
 
 void my_quick_part_old(List **list_a, List **list_b, int min, int max)
