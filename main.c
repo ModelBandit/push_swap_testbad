@@ -4,7 +4,8 @@ int compare_count = 0;
 
 int push_count = 0;
 int swap_count = 0;
-int rot_rrot_count = 0;
+int rot_count = 0;
+int rrot_count = 0;
 
 int command_count = 0;
 /* 제출용 프로그램

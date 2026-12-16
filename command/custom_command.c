@@ -67,8 +67,12 @@ void print_swap_count()
 
 void print_rot_count()
 {
-    ft_putstr_fd("rot_rrot: ", 1);
-    ft_putnbr_fd(rot_rrot_count, 1);
+    ft_putstr_fd("rot: ", 1);
+    ft_putnbr_fd(rot_count, 1);
     ft_putchar_fd('\n', 1);
-    rot_rrot_count = 0;   
+    ft_putstr_fd("rrot: ", 1);
+    ft_putnbr_fd(rrot_count, 1);
+    ft_putchar_fd('\n', 1);
+    rot_count = 0;   
+    rrot_count = 0;   
 }

@@ -8,7 +8,8 @@ extern int compare_count;
 
 extern int push_count;
 extern int swap_count;
-extern int rot_rrot_count;
+extern int rot_count;
+extern int rrot_count;
 
 extern int command_count;
 
