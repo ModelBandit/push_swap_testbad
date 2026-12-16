@@ -104,7 +104,6 @@ void my_quick_part(List **list_a, List **list_b, int min, int max)
 
     stack_print(*list_a, *list_b);
     i = 0;
-    int err = 0;
     while(i < sec2_len)
     {
         if(pivot2->num > (*list_b)->num)
@@ -115,11 +114,6 @@ void my_quick_part(List **list_a, List **list_b, int min, int max)
         else
         {
             print_with_rotate(list_b, "rb");
-            ++err;
-            if(err > 20)
-            {
-                stack_print(*list_a, *list_b);
-            }
         }
     }
     stack_print(*list_a, *list_b);
