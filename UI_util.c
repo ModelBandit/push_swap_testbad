@@ -218,3 +218,18 @@ void isErr(List *head, int len)
         ++i;
     }
 }
+int isbull(List *head, int len)
+{
+    List *cur = head;
+    int i = 0;
+    while(i < len - 1)
+    {
+        if(cur->num > cur->next->num)
+        {
+            return 1;
+        }
+        cur = cur->next;
+        ++i;
+    }
+    return 0;
+}

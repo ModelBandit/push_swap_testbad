@@ -8,7 +8,7 @@
 // merge와의 차이. 선분할 후정렬과 선정렬 후분할
 void my_quick(List **list_a, List **list_b, int max)
 {
-    my_quick_part(list_a, list_b, max);
+    my_quick_part(list_a, list_b, max, 3);
     // my_quick_part_old(list_a, list_b, min, max);
 
     // stack_print(*list_a, *list_b);
@@ -18,7 +18,7 @@ void my_quick(List **list_a, List **list_b, int max)
     
     // stack_print(*list_a, *list_b);
 }
-void my_quick_part(List **list_a, List **list_b, int max)
+void my_quick_part(List **list_a, List **list_b, int max, int max_pivot)
 {
     printf("max: %d\n", max);
     if(max == 1)
@@ -29,135 +29,132 @@ void my_quick_part(List **list_a, List **list_b, int max)
         print_with_rotate(list_a, "ra");
         return;
     }
-    else if(3 >= max)
+    else if(max_pivot >= max)
     {
-        print_with_rotate(list_a, "ra");
         return;
     }
 
-    // 피봇. 흔히 중간값으로 잡으려고하지만 사실 큰 의미 없음. 그냥 빨리잡히거나 다루기 편한거 짚으면 됨
-    List *pivot1 = *list_a; 
-    List *pivot2 = pivot1->next; 
-    List *pivot3 = pivot2->next; 
-    int i = 3;
-    int sec1_len = 0;
-    int sec2_len = 0;
-    int sec3_len = 0;
+    List **pivot_arr = (List**)malloc(sizeof(List*) * max_pivot);
+    int *sections_len = (int*)malloc(sizeof(int) * max_pivot);
+    int i = 0;
+    int j = 0;
+    List *cur = *list_a; 
+    while(i < max_pivot)
+    {
+        pivot_arr[i] = cur;
+        sections_len[i] = 0;
+        cur = cur->next;
+        // printf("%d: %d\n", i, pivot_arr[i]->num);
+        ++i;
+    }
     // 굳이 다른데로 뺑뺑이 돌리면 복잡하니 그냥 min값을 pivot으로 잡음
-    // stack_print(*list_a, *list_b);
+    stack_print(*list_a, *list_b);
 
-    if(pivot1->num > pivot2->num)
-        print_with_swap(*list_a, "sa");
-    print_with_rotate(list_a, "ra");
-    if(pivot2->num > pivot3->num)
-        print_with_swap(*list_a, "sa");
-    print_with_rotate(list_a, "ra");
-    print_with_rotate(list_a, "ra");
-
+    i = 0;
+    j = 0;
+    stack_print(*list_a, *list_b);
+    if(isbull(*list_a, max_pivot))
+    {
+        my_quick_part_old(list_a, list_b, 0, max_pivot);
+        
+        while(j < max_pivot - 1)
+        {
+            print_with_reverse_rotate(list_a, "rra");
+            ++j;
+        }
+    }
     stack_print(*list_a, *list_b);
     i = 0;
-    while(i <= max-3)
+    cur = *list_a; 
+    while(i < max_pivot)
     {
+        pivot_arr[i] = cur;
+        sections_len[i] = 0;
+        cur = cur->next;
+        // printf("%d: %d\n", i, pivot_arr[i]->num);
+        print_with_rotate(list_a, "ra");
+        ++i;
+    }
+
+    stack_print(*list_a, *list_b);
+
+    i = 0;
+    int count = 0;
+    while(i <= max - max_pivot)
+    {
+        j = 0;
         // stack_print(*list_a, *list_b);
-        if(count_compare() && pivot1->num > (*list_a)->num)
+        while(max > max_pivot + count)
         {
-            // printf("hit: %d > %d\n",pivot->num , (*list_a)->num);
-            print_with_push(list_b, list_a, "pb");
-            ++sec1_len;
+            // 한번 돌때마다 세번씩
+            // stack_print(*list_a, *list_b);
+            if(count_compare() && pivot_arr[j]->num > (*list_a)->num)
+            {
+                // printf("hit: %d > %d\n",pivot->num , (*list_a)->num);
+                print_with_push(list_b, list_a, "pb");
+                ++sections_len[j];
+                ++count;
+            }
+            ++j;
         }
-        else if(count_compare() && pivot2->num > (*list_a)->num)
-        {
-            // printf("hit: %d > %d\n",pivot->num , (*list_a)->num);
-            print_with_push(list_b, list_a, "pb");
-            ++sec2_len;
-        }
-        else if(count_compare() && pivot3->num > (*list_a)->num)
-        {
-            // printf("hit: %d > %d\n",pivot->num , (*list_a)->num);
-            print_with_push(list_b, list_a, "pb");
-            ++sec3_len;
-        }
-        else
+        if(j == max_pivot)
         {
             // printf("miss: %d > %d\n",pivot->num , (*list_a)->num);
             print_with_rotate(list_a, "ra");
         }
         ++i;
-        // stack_print(*list_a, *list_b);
+        stack_print(*list_a, *list_b);
     }
 
-    // stack_print(*list_a, *list_b);
-    while((*list_a)->num != pivot1->num)
+    stack_print(*list_a, *list_b);
+    while((*list_a)->num != pivot_arr[0]->num)
     {
-        // if(sec1_len + sec2_len < (max-min)/2)
-        //     print_with_rotate(list_a, "ra");
-        // else
         print_with_reverse_rotate(list_a, "rra");
     }
-    // stack_print(*list_a, *list_b);
+    stack_print(*list_a, *list_b);
 
     i = 0;
-    while(i < sec1_len)
+    while(i < max_pivot)
     {
-        if(pivot1->num > (*list_b)->num)
+        stack_print(*list_a, *list_b);
+        j = 0;
+        while(j < sections_len[i])
         {
-            print_with_push(list_a, list_b, "pa");
-            ++i;
+            if(pivot_arr[i]->num > (*list_b)->num)
+            {
+                print_with_push(list_a, list_b, "pa");
+                ++j;
+            }
+            else
+                print_with_rotate(list_b, "rb");
         }
-        else
-            print_with_rotate(list_b, "rb");
-    }
+        stack_print(*list_a, *list_b);
 
-    // stack_print(*list_a, *list_b);
-
-    my_quick_part(list_a, list_b, sec1_len - 1);
-    if(pivot1->num == (*list_a)->num)
+        my_quick_part(list_a, list_b, sections_len[i] - 1, sections_len[i]);
         print_with_rotate(list_a, "ra");
 
-    // stack_print(*list_a, *list_b);
+        stack_print(*list_a, *list_b);
+        ++i;
+    }
+    // if(pivot_arr[i]->num == (*list_a)->num)
+    //     print_with_rotate(list_a, "ra");
+    
     i = 0;
-    while(i < sec2_len)
+    j = 0;
+    while(i < max_pivot)
     {
-        if(pivot2->num > (*list_b)->num)
-        {
-            print_with_push(list_a, list_b, "pa");
-            ++i;
-        }
-        else
-        {
-            print_with_rotate(list_b, "rb");
-        }
+        j += sections_len[i];
+        ++i;
     }
-    // stack_print(*list_a, *list_b);
 
-    my_quick_part(list_a, list_b, sec2_len - 1);
-    if(pivot2->num == (*list_a)->num)
-        print_with_rotate(list_a, "ra");
 
-    // stack_print(*list_a, *list_b);
-    i = 0;
-    while(i < sec3_len)
-    {
-        if(pivot3->num > (*list_b)->num)
-        {
-            print_with_push(list_a, list_b, "pa");
-            ++i;
-        }
-        else
-        {
-            print_with_rotate(list_b, "rb");
-        }
-    }
-    // stack_print(*list_a, *list_b);
+    if(0 < max - (j + max_pivot))
+        my_quick_part(list_a, list_b, max - (j + max_pivot), max_pivot);
 
-    my_quick_part(list_a, list_b, sec3_len - 1);
-    if(pivot3->num == (*list_a)->num)
-        print_with_rotate(list_a, "ra");
+    free(pivot_arr);
+    free(sections_len);
 
-    // stack_print(*list_a, *list_b);
-
-    if(0 < max - (sec1_len + sec2_len + sec3_len + 3))
-        my_quick_part(list_a, list_b, max - (sec1_len + sec2_len + sec3_len + 3));
+    stack_print(*list_a, *list_b);
 }
 
 void my_quick_part_old(List **list_a, List **list_b, int min, int max)

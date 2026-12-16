@@ -8,7 +8,7 @@
 #endif
 
 // 랜덤 배열 생성용
-#define NUM_ARR 500
+#define NUM_ARR 100
 #define MY_RANDOM_RANGE 10000
 #define RAND_VALUE (rand() % MY_RANDOM_RANGE)
 
@@ -28,3 +28,4 @@ void stack_print(List *list_a, List *list_b);
 void visual_print(List *list_a, List *list_b, int fd);
 void clear_list(List **list);
 void isErr(List *head, int len);
+int isbull(List *head, int len);
