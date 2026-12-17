@@ -51,7 +51,7 @@ int main(int argc, char **argv)
         // selection(&list_a);
         // insert(&list_a, &list_b);
         // my_merge(&list_a, &list_b, 0, len - 1);
-        my_quick(&list_a, &list_b, len - 1);
+        my_quick(&list_a, &list_b, len);
         // my_radix(&list_a, &list_b);
         // radix_MSD(&list_a, &list_b);
         // my_heap(&list_a, &list_b);
