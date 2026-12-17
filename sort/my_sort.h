@@ -52,5 +52,6 @@ void my_heap(List **list_a, List **list_b);
 void rebuild_heap(List **dst, List **src, int cur_depth, int max_depth);
 
 
-// 정지
-void mechakucha(List **list_a, List **list_b);
+// 뇌빼고 마음가는대로 가는 소팅
+void mechakucha(List **list_a, List **list_b, int len);
+void calc_rot_b_count(List *list_a, List *list_b, int **rot_b_arr, int len);

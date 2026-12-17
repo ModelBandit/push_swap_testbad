@@ -27,7 +27,8 @@ int main(int argc, char **argv)
     if(argc == 1)
     {
         // list_a = build_List(build_number_array(NUM_ARR), NUM_ARR);
-        list_a = build_List(quick_inverse(NUM_ARR, MAIN_PIVOT), NUM_ARR);
+        list_a = build_List(build_number_order(0, NUM_ARR), NUM_ARR);
+        // list_a = build_List(quick_inverse(NUM_ARR, MAIN_PIVOT), NUM_ARR);
         // int num_arr[] = {
         //     500, 499, 399, 401, 403, 405, 407, 409,
         //     411, 413, 415, 417, 419, 421, 423, 425,
@@ -67,7 +68,7 @@ int main(int argc, char **argv)
         // my_radix(&list_a, &list_b);
         // radix_MSD(&list_a, &list_b);
         // my_heap(&list_a, &list_b);
-        // mechakucha(&list_a, &list_b);
+        // mechakucha(&list_a, &list_b, NUM_ARR);
     }
     else
     {

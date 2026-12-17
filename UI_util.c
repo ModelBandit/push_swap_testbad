@@ -30,6 +30,23 @@ int* build_number_array(size_t size)
     return nums;
 }
 
+int* build_number_order(int isbear, int max)
+{
+    int *nums = (int*)malloc(sizeof(int) * max);
+    if(isbear)
+    for(int i = 0; i < max; ++i)
+    {
+        nums[i] = i;
+    }
+    else
+    for(int i = 0; i < max; ++i)
+    {
+        nums[i] = max - i;
+    }
+
+    return nums;
+}
+
 // int 배열을 받아서 list생성 후 int 배열을 해제
 List *build_List(int *nums, size_t nums_size)
 {

@@ -6,6 +6,7 @@
 typedef struct dc_list
 {
     int num;
+    int index;
     struct dc_list *prev;
     struct dc_list *next;
 } List;
