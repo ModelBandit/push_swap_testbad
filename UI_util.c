@@ -78,6 +78,30 @@ void set_node_index(List *list)
         cur_i = cur_i->next;
     }
 }
+void reset_node_index_len(List *list, int len)
+{
+    List *cur_i = list;
+    List *cur_j = list;
+
+    for(int i = 0; i < len; ++i)
+    {
+        cur_i->index = 1;
+        cur_i = cur_i->next;
+    }
+
+    cur_i = list;   
+    for(int i = 0; i < len; ++i)
+    {
+        cur_j = list;
+        for(int j = 0; j < len; ++j)
+        {
+            if(cur_i->num > cur_j->num)
+                ++cur_j->index;
+            cur_j = cur_j->next;
+        }
+        cur_i = cur_i->next;
+    }
+}
 
 void stack_print(List *list_a, List *list_b)
 {

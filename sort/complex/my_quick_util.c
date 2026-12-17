@@ -3,27 +3,28 @@
 #include "../my_sort.h"
 #include <stdio.h>
 
-int find_center_node(List *list, int len, int *index)
+List *find_center_node(List *list, int len, int list_count)
 {
     List *cur;
-    int i;
-    int target = len / 2;
-    if(len % 2 == 1)
-        ++target;
+    List *list_arr = (List*)malloc(sizeof(List) * list_count);
+    int count;
+    int target = len / (list_count + 1);
 
     cur = list;
-    i = 0;
-    while(i < len)
+    count = 0;
+    while(count < list_count)
     {
         if(cur->index == target)
         {
-            *index = cur->index;
-            return cur->num;
+            target += target;
+            list_arr->num = cur->num;
+            list_arr->index = cur->index;
+            ++count;
+            ++list_arr;
         }
         cur = cur->next;
-        ++i;
     }
-    return -1;
+    return --list_arr;
 }
 
 

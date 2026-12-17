@@ -33,7 +33,9 @@ void my_merge(List **list_a, List **list_b, int min, int max);\
 선 정렬 후 분할
 */
 void my_quick(List **list_a, List **list_b, int max);
-int find_center_node(List *list, int len);
+// A에서 시작부터 len내에 있는 노드의 중간값을 가진 노드로 센터로 잡아줌
+List *find_center_node(List *list_a, int len, int list_count);
+int seek_center_node(List *list, int index, int len);
 // 다중 피봇
 void my_quick_n_pivot(List **list_a, List **list_b, int max, int max_pivot);
 // 1단 피봇
