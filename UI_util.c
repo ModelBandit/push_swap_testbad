@@ -59,6 +59,26 @@ List *build_List(int *nums, size_t nums_size)
     free(nums);
     return list;
 }
+
+void set_node_index(List *list)
+{
+    List *cur_i = list;
+    List *cur_j = list;
+    int len = count_node(list);
+
+    for(int i = 0; i < len; ++i)
+    {
+        cur_j = list;
+        for(int j = 0; j < len; ++j)
+        {
+            if(cur_i->num > cur_j->num)
+                ++cur_j->index;
+            cur_j = cur_j->next;
+        }
+        cur_i = cur_i->next;
+    }
+}
+
 void stack_print(List *list_a, List *list_b)
 {
     List *cur_a = NULL;

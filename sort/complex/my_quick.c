@@ -7,28 +7,6 @@
 // merge와의 차이. 선분할 후정렬과 선정렬 후분할
 void my_quick(List **list_a, List **list_b, int max)
 {
-    // 중앙값으로 시작하기
-    // List *cur = *list_a;
-    // List *seeker = cur->next; 
-    // int *nums = (int*)malloc(sizeof(int) * max);
-    // while((*list_a)->num != seeker->num)
-    // {
-    //     gap = cur->num - seeker->num;
-    //     if(gap < 0)
-    //         gap *= -1;
-    //     if(gap >= MAIN_PIVOT)
-    //         break;
-    //     seeker = seeker->next;
-    // }
-    
-    // while((*list_a)->num != seeker->num)
-    // {
-    //     if(i > max/2)
-    //         print_with_reverse_rotate(list_a, "rra");
-    //     else
-    //         print_with_rotate(list_a, "ra");
-    // }
-
     my_quick_n_pivot(list_a, list_b, max, MAIN_PIVOT);
 
     // stack_print(*list_a, *list_b);
@@ -200,9 +178,118 @@ void my_quick_n_pivot(List **list_a, List **list_b, int max, int max_pivot)
     stack_print(*list_a, *list_b);
 }
 
+void my_quick_dual(List **list_a, List **list_b, int min, int max)
+{
+    printf("min/max: %d / %d\n", min, max);
+    if(max - min == 1)
+    {
+        if((*list_a)->num > (*list_a)->next->num)
+            print_with_swap(*list_a, "sa");
+        print_with_rotate(list_a, "ra");
+        print_with_rotate(list_a, "ra");
+        return;
+    }
+    else if(min >= max)
+    {
+        print_with_rotate(list_a, "ra");
+        return;
+    }
 
+    // 피봇. 흔히 중간값으로 잡으려고하지만 사실 큰 의미 없음. 그냥 빨리잡히거나 다루기 편한거 짚으면 됨
+    List *pivot1 = *list_a; 
+    List *pivot2 = pivot1->next; 
+    int i = 0;
+    int sec1_len = 0;
+    int sec2_len = 0;
+    // 굳이 다른데로 뺑뺑이 돌리면 복잡하니 그냥 min값을 pivot으로 잡음
+    // stack_print(*list_a, *list_b);
 
-void my_quick_part_old(List **list_a, List **list_b, int min, int max)
+    if(pivot1->num > pivot2->num)
+        print_with_swap(*list_a, "sa");
+    print_with_rotate(list_a, "ra");
+    print_with_rotate(list_a, "ra");
+
+    stack_print(*list_a, *list_b);
+    i = min;
+    while(i <= max-2)
+    {
+        // stack_print(*list_a, *list_b);
+        if(count_compare() && pivot1->num > (*list_a)->num)
+        {
+            // printf("hit: %d > %d\n",pivot->num , (*list_a)->num);
+            print_with_push(list_b, list_a, "pb");
+            ++sec1_len;
+        }
+        else if(count_compare() && pivot2->num > (*list_a)->num)
+        {
+            // printf("hit: %d > %d\n",pivot->num , (*list_a)->num);
+            print_with_push(list_b, list_a, "pb");
+            ++sec2_len;
+        }
+        else
+        {
+            // printf("miss: %d > %d\n",pivot->num , (*list_a)->num);
+            print_with_rotate(list_a, "ra");
+        }
+        ++i;
+        // stack_print(*list_a, *list_b);
+    }
+
+    // stack_print(*list_a, *list_b);
+    while((*list_a)->num != pivot1->num)
+    {
+        // if(sec1_len + sec2_len < (max-min)/2)
+        //     print_with_rotate(list_a, "ra");
+        // else
+        print_with_reverse_rotate(list_a, "rra");
+    }
+    // stack_print(*list_a, *list_b);
+
+    i = 0;
+    while(i < sec1_len)
+    {
+        if(pivot1->num > (*list_b)->num)
+        {
+            print_with_push(list_a, list_b, "pa");
+            ++i;
+        }
+        else
+            print_with_rotate(list_b, "rb");
+    }
+
+    // stack_print(*list_a, *list_b);
+
+    my_quick_part(list_a, list_b, min, min + sec1_len - 1);
+    if(pivot1->num == (*list_a)->num)
+        print_with_rotate(list_a, "ra");
+
+    // stack_print(*list_a, *list_b);
+    i = 0;
+    while(i < sec2_len)
+    {
+        if(pivot2->num > (*list_b)->num)
+        {
+            print_with_push(list_a, list_b, "pa");
+            ++i;
+        }
+        else
+        {
+            print_with_rotate(list_b, "rb");
+        }
+    }
+    // stack_print(*list_a, *list_b);
+
+    my_quick_part(list_a, list_b, min, min + sec2_len - 1);
+    if(pivot2->num == (*list_a)->num)
+        print_with_rotate(list_a, "ra");
+
+    // stack_print(*list_a, *list_b);
+
+    if(min + sec1_len + sec2_len < max)
+        my_quick_part(list_a, list_b, min + sec1_len + sec2_len + 2, max);
+}
+
+void my_quick_base(List **list_a, List **list_b, int min, int max)
 {
     printf("min/max: %d / %d\n", min, max);
     if(max - min == 1)

@@ -5,6 +5,7 @@ List* create_node(int num)
     List *list = malloc(sizeof(List));
 
     list->num = num;
+    list->index = 0;
     list->prev = NULL;
     list->next = NULL;
 

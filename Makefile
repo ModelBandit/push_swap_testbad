@@ -21,6 +21,7 @@ command/swap.c\
 sort/simple_sort.c\
 sort/complex/my_merge.c\
 sort/complex/my_quick.c\
+sort/complex/my_quick_util.c\
 sort/complex/my_radix.c\
 sort/complex/my_heap.c\
 sort/mechakucha.c\
