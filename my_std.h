@@ -31,5 +31,5 @@ void clear_list(List **list);
 void isErr(List *head, int len);
 int isbull(List *head, int len);
 
-
+// Quick Only
 int *quick_inverse(int count, int pivots);
