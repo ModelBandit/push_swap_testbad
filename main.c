@@ -26,8 +26,8 @@ int main(int argc, char **argv)
     // 대충 그냥 컴파일 때렸다는 뜻
     if(argc == 1)
     {
-        // list_a = build_List(build_number_array(NUM_ARR), NUM_ARR);
-        list_a = build_List(build_number_order(0, NUM_ARR), NUM_ARR);
+        list_a = build_List(build_number_array(NUM_ARR), NUM_ARR);
+        // list_a = build_List(build_number_order(0, NUM_ARR), NUM_ARR);
         // list_a = build_List(quick_inverse(NUM_ARR, MAIN_PIVOT), NUM_ARR);
         // int num_arr[] = {
         //     500, 499, 399, 401, 403, 405, 407, 409,
@@ -51,7 +51,7 @@ int main(int argc, char **argv)
         if(init(&list_a, &list_b, argc, argv))
             return 1;
     }
-    
+    set_node_index(list_a);
     // 초기상태 체크용
     stack_print(list_a, list_b);
     int len = count_node(list_a);

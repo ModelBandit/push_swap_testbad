@@ -33,12 +33,13 @@ void my_merge(List **list_a, List **list_b, int min, int max);\
 선 정렬 후 분할
 */
 void my_quick(List **list_a, List **list_b, int max);
+int find_center_node(List *list, int len);
 // 다중 피봇
 void my_quick_n_pivot(List **list_a, List **list_b, int max, int max_pivot);
 // 1단 피봇
-void my_quick_part_old(List **list_a, List **list_b, int min, int max);
+void my_quick_base(List **list_a, List **list_b, int max);
 // 2단 피봇
-void my_quick_dual_pivot(List **list_a, List **list_b, int min, int max);
+void my_quick_dual(List **list_a, List **list_b, int max);
 
 // 선택적 반환 추가된 버전(양수용)
 void my_radix(List **list_a, List **list_b);

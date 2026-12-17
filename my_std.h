@@ -8,7 +8,7 @@
 #endif
 
 // 랜덤 배열 생성용
-#define NUM_ARR 10
+#define NUM_ARR 16
 #define MAIN_PIVOT NUM_ARR/2
 #define MY_RANDOM_RANGE 10000
 #define RAND_VALUE (rand() % MY_RANDOM_RANGE)
@@ -25,6 +25,7 @@ int progress_cmp(const char *origin, const char *other);
 // visual
 int* build_number_array(size_t size);
 int* build_number_order(int isbear, int max);
+void set_node_index(List *list);
 List *build_List(int *nums, size_t nums_size);
 void stack_print(List *list_a, List *list_b);
 void visual_print(List *list_a, List *list_b, int fd);
