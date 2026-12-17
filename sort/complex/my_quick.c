@@ -3,7 +3,6 @@
 #include "../my_sort.h"
 #include <stdio.h>
 
-#define MAIN_PIVOT 12
 
 // merge와의 차이. 선분할 후정렬과 선정렬 후분할
 void my_quick(List **list_a, List **list_b, int max)
@@ -30,8 +29,7 @@ void my_quick(List **list_a, List **list_b, int max)
     //         print_with_rotate(list_a, "ra");
     // }
 
-    my_quick_part(list_a, list_b, max, MAIN_PIVOT);
-    // my_quick_part_old(list_a, list_b, 0, max);
+    my_quick_n_pivot(list_a, list_b, max, MAIN_PIVOT);
 
     // stack_print(*list_a, *list_b);
 
@@ -41,7 +39,7 @@ void my_quick(List **list_a, List **list_b, int max)
     
     // stack_print(*list_a, *list_b);
 }
-void my_quick_part(List **list_a, List **list_b, int max, int max_pivot)
+void my_quick_n_pivot(List **list_a, List **list_b, int max, int max_pivot)
 {
     printf("max / pivots: %d / %d\n", max, max_pivot);
     if(max == 2)
@@ -165,7 +163,7 @@ void my_quick_part(List **list_a, List **list_b, int max, int max_pivot)
 
         // N중 피봇
         // if(sections_len[i] >= SUB_PIVOT)
-            // my_quick_part(list_a, list_b, sections_len[i], max_pivot);
+            // my_quick_n_pivot(list_a, list_b, sections_len[i], max_pivot);
         // 노말
         // else
             my_quick_part_old(list_a, list_b, 0, sections_len[i]);
@@ -193,7 +191,7 @@ void my_quick_part(List **list_a, List **list_b, int max, int max_pivot)
         printf("cur(%d, %d)\n", max, max_pivot);
         printf("my_quick_part(%d, %d)\n", max - (j + max_pivot), max_pivot);
         fflush(stdout);
-        my_quick_part(list_a, list_b, max - (j + max_pivot), max_pivot);
+        my_quick_n_pivot(list_a, list_b, max - (j + max_pivot), max_pivot);
     }
 
     free(pivot_arr);

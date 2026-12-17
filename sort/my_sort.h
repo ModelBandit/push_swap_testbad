@@ -34,11 +34,11 @@ void my_merge(List **list_a, List **list_b, int min, int max);\
 */
 void my_quick(List **list_a, List **list_b, int max);
 // 다중 피봇
-void my_quick_part(List **list_a, List **list_b, int max, int max_pivot);
+void my_quick_n_pivot(List **list_a, List **list_b, int max, int max_pivot);
 // 1단 피봇
 void my_quick_part_old(List **list_a, List **list_b, int min, int max);
-// center finder
-int get_center(List **list_a, int max);
+// 2단 피봇
+void my_quick_dual_pivot(List **list_a, List **list_b, int min, int max);
 
 // 선택적 반환 추가된 버전(양수용)
 void my_radix(List **list_a, List **list_b);

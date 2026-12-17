@@ -8,7 +8,8 @@
 #endif
 
 // 랜덤 배열 생성용
-#define NUM_ARR 100
+#define NUM_ARR 1000
+#define MAIN_PIVOT NUM_ARR/2
 #define MY_RANDOM_RANGE 10000
 #define RAND_VALUE (rand() % MY_RANDOM_RANGE)
 
@@ -29,3 +30,6 @@ void visual_print(List *list_a, List *list_b, int fd);
 void clear_list(List **list);
 void isErr(List *head, int len);
 int isbull(List *head, int len);
+
+
+int *quick_inverse(int count, int pivots);

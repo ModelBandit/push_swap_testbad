@@ -25,7 +25,8 @@ sort/complex/my_radix.c\
 sort/complex/my_heap.c\
 sort/mechakucha.c\
 subject_init.c\
-UI_util.c
+UI_util.c\
+quick_inverse.c
 
 OBJECT = $(PUSHSWAP:.c=.o)
 ALL_OBJECT = $(LIBFT:.c=.o) $(PUSHSWAP:.c=.o) 

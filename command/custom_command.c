@@ -52,27 +52,43 @@ void print_compare_count()
 
 void print_push_count()
 {
-    ft_putstr_fd("push: ", 1);
-    ft_putnbr_fd(push_count, 1);
+    ft_putstr_fd("push A: ", 1);
+    ft_putnbr_fd(push_A_count, 1);
     ft_putchar_fd('\n', 1);
-    push_count = 0;   
+    ft_putstr_fd("push B: ", 1);
+    ft_putnbr_fd(push_B_count, 1);
+    ft_putchar_fd('\n', 1);
+    push_A_count = 0;   
+    push_B_count = 0;   
 }
 void print_swap_count()
 {
-    ft_putstr_fd("swap: ", 1);
-    ft_putnbr_fd(swap_count, 1);
+    ft_putstr_fd("swap A: ", 1);
+    ft_putnbr_fd(swap_A_count, 1);
     ft_putchar_fd('\n', 1);
-    swap_count = 0;   
+    ft_putstr_fd("swap B: ", 1);
+    ft_putnbr_fd(swap_B_count, 1);
+    ft_putchar_fd('\n', 1);
+    swap_A_count = 0;   
+    swap_B_count = 0;   
 }
 
 void print_rot_count()
 {
-    ft_putstr_fd("rot: ", 1);
-    ft_putnbr_fd(rot_count, 1);
+    ft_putstr_fd("rot A: ", 1);
+    ft_putnbr_fd(rot_A_count, 1);
     ft_putchar_fd('\n', 1);
-    ft_putstr_fd("rrot: ", 1);
-    ft_putnbr_fd(rrot_count, 1);
+    ft_putstr_fd("rot B: ", 1);
+    ft_putnbr_fd(rot_B_count, 1);
     ft_putchar_fd('\n', 1);
-    rot_count = 0;   
-    rrot_count = 0;   
+    rot_A_count = 0;   
+    rot_B_count = 0;   
+    ft_putstr_fd("rrot A: ", 1);
+    ft_putnbr_fd(rrot_A_count, 1);
+    ft_putchar_fd('\n', 1);
+    ft_putstr_fd("rrot B: ", 1);
+    ft_putnbr_fd(rrot_B_count, 1);
+    ft_putchar_fd('\n', 1);
+    rrot_A_count = 0;   
+    rrot_B_count = 0;    
 }

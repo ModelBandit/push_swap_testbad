@@ -6,10 +6,14 @@
 
 extern int compare_count;
 
-extern int push_count;
-extern int swap_count;
-extern int rot_count;
-extern int rrot_count;
+extern int push_A_count;
+extern int push_B_count;
+extern int swap_A_count;
+extern int swap_B_count;
+extern int rot_A_count;
+extern int rot_B_count;
+extern int rrot_A_count;
+extern int rrot_B_count;
 
 extern int command_count;
 
