@@ -11,6 +11,17 @@ List* create_node(int num)
 
     return list;
 }
+List* create_node_plus(int num, int index)
+{
+    List *list = malloc(sizeof(List));
+
+    list->num = num;
+    list->index = index;
+    list->prev = NULL;
+    list->next = NULL;
+
+    return list;
+}
 
 void swap(List *head)
 {

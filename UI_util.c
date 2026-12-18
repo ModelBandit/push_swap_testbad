@@ -251,17 +251,8 @@ void visual_print(List *list_a, List *list_b, int fd)
 // 리스트 메모리 해제
 void clear_list(List **list)
 {
-    if(list == NULL || *list == NULL)
-        return;
-        
-    List *cur= (*list);
-    while(cur->next != (*list))
-    {
-        cur = cur->next;
-        free(cur);
-    }
-    free(*list);
-    *list = NULL;
+    while (list && *list)
+        free(pop(list));
 }
 
 void isErr(List *head, int len)

@@ -13,6 +13,7 @@ typedef struct dc_list
 
 // 노드 생성
 List* create_node(int num);
+List* create_node_plus(int num, int index);
 // 끝에 두개끼리 교환
 void swap(List *head);
 // 가장 끝 노드 뒤에 넣기

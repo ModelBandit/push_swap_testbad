@@ -8,6 +8,7 @@
 void my_quick(List **list_a, List **list_b, int max)
 {
     my_quick_base(list_a, list_b, max);
+    // my_quick_dual(list_a, list_b, max);
 
     // stack_print(*list_a, *list_b);
 
@@ -180,39 +181,125 @@ void my_quick_n_pivot(List **list_a, List **list_b, int max, int max_pivot)
 }
 
 */
-/*
+
 void my_quick_dual(List **list_a, List **list_b, int max)
 {
-    // printf("max: %d\n", max);
-    if(max == 2)
+    if(max <= 2)
     {
         if((*list_a)->num > (*list_a)->next->num)
             print_with_swap(*list_a, "sa");
-        print_with_rotate(list_a, "ra");
-        print_with_rotate(list_a, "ra");
         return;
     }
-    else if(max <= 1)
-    {
-        print_with_rotate(list_a, "ra");
-        return;
-    }
+    printf("max: %d\n", max);
 
     // 피봇. 흔히 중간값으로 잡으려고하지만 사실 큰 의미 없음. 그냥 빨리잡히거나 다루기 편한거 짚으면 됨
     reset_node_index_len(*list_a, max);
-    List *pivot1 = find_center_node(*list_a, max, 2); 
+    List *pivot = NULL;
+    find_center_node(*list_a, max, 2, &pivot); 
     int i = 0;
-    int b_len = 0;
+    int revert = 0;
+    int sec1_len = 0;
+    int sec2_len = 0;
     int miss = 0;
     
-    i = 0;
-    while(b_len < pivot->index + ((max%2)^1))
+    if(pivot->index == pivot->next->index)
+    {
+        my_quick_base_fix(list_a, list_b, max);
+        return;
+    }
+    stack_print(*list_a, *list_b);
+    i = seek_center_node(*list_a, pivot->index, max);
+    revert -= i;
+    while(i != 0)
     {
         // stack_print(*list_a, *list_b);
-        if(count_compare() && pivot->num >= (*list_a)->num)
+        if(i < 0)
+        {
+            print_with_reverse_rotate(list_a, "rra");
+            ++i;
+        }
+        else
+        {
+            print_with_rotate(list_a, "ra");
+            --i;
+        }
+    }
+    print_with_push(list_b, list_a, "pb");
+
+    while(revert != 0)
+    {
+        // stack_print(*list_a, *list_b);
+        if(revert < 0)
+        {
+            print_with_reverse_rotate(list_a, "rra");
+            ++revert;
+        }
+        else
+        {
+            print_with_rotate(list_a, "ra");
+            --revert;
+        }
+    }
+
+    stack_print(*list_a, *list_b);
+    i = seek_center_node(*list_a, pivot->next->index, max-1);
+    revert -= i;
+    while(i != 0)
+    {
+        // stack_print(*list_a, *list_b);
+        if(i < 0)
+        {
+            print_with_reverse_rotate(list_a, "rra");
+            ++i;
+        }
+        else
+        {
+            print_with_rotate(list_a, "ra");
+            --i;
+        }
+    }
+    print_with_push(list_b, list_a, "pb");
+    stack_print(*list_a, *list_b);
+
+
+    stack_print(*list_a, *list_b);
+    while(revert != 0)
+    {
+        // stack_print(*list_a, *list_b);
+        if(revert < 0)
+        {
+            print_with_reverse_rotate(list_a, "rra");
+            ++revert;
+        }
+        else
+        {
+            print_with_rotate(list_a, "ra");
+            --revert;
+        }
+    }
+
+    print_with_push(list_a, list_b, "pa");
+    print_with_push(list_a, list_b, "pa");
+    print_with_rotate(list_a, "ra");
+    print_with_rotate(list_a, "ra");
+
+    stack_print(*list_a, *list_b);
+
+    
+    i = 0;
+    while(i < max-2)
+    {
+        // stack_print(*list_a, *list_b);
+        if(count_compare() && pivot->num > (*list_a)->num)
         {
             print_with_push(list_b, list_a, "pb");
-            ++b_len;
+            ++sec2_len;
+        }
+        else if(count_compare() && pivot->next->num > (*list_a)->num
+        && pivot->num < (*list_a)->num)
+        {
+            print_with_push(list_b, list_a, "pb");
+            ++sec1_len;
         }
         else
         {
@@ -220,9 +307,10 @@ void my_quick_dual(List **list_a, List **list_b, int max)
             print_with_rotate(list_a, "ra");
             ++miss;
         }
-        stack_print(*list_a, *list_b);
+        ++i;
+        // stack_print(*list_a, *list_b);
     }
-    // stack_print(*list_a, *list_b);
+    stack_print(*list_a, *list_b);
 
     while(miss > 0)
     {
@@ -230,37 +318,226 @@ void my_quick_dual(List **list_a, List **list_b, int max)
         --miss;
     }
 
-    // stack_print(*list_a, *list_b);
-    while((*list_a)->num != pivot1)
-    {
-        print_with_reverse_rotate(list_a, "rra");
-    }
-
     stack_print(*list_a, *list_b);
 
+    print_with_reverse_rotate(list_a, "rra");
     i = 0;
     while(i < sec1_len)
     {
-        if(pivot1 > (*list_b)->num)
+        if(pivot->next->num > (*list_b)->num && pivot->num < (*list_b)->num)
         {
             print_with_push(list_a, list_b, "pa");
             ++i;
         }
         else
+        {
             print_with_rotate(list_b, "rb");
+        }
     }
 
     stack_print(*list_a, *list_b);
 
-    my_quick_dual(list_a, list_b, sec1_len);
-    if(pivot1 == (*list_a)->num)
-        print_with_rotate(list_a, "ra");
+    // 정렬만하고 넘기면 안됨
+    my_quick_dual_fix(list_a, list_b, sec1_len);
+    stack_print(*list_a, *list_b);
 
-    // stack_print(*list_a, *list_b);
+    print_with_reverse_rotate(list_a, "rra");
     i = 0;
     while(i < sec2_len)
     {
-        if(pivot2 > (*list_b)->num)
+        if(pivot->num > (*list_b)->num)
+        {
+            print_with_push(list_a, list_b, "pa");
+            ++i;
+        }
+        else
+        {
+            print_with_rotate(list_b, "rb");
+        }
+        stack_print(*list_a, *list_b);
+    }
+
+    stack_print(*list_a, *list_b);
+
+    // 정렬하고 앞에꺼까지 넘겨야 함.
+    my_quick_dual(list_a, list_b, sec2_len);
+    stack_print(*list_a, *list_b);
+
+    sort_result(list_a, sec1_len);
+    sort_result(list_a, sec2_len-1);
+
+    stack_print(*list_a, *list_b);
+
+    my_quick_dual(list_a, list_b, max - (sec1_len + sec2_len + 2));
+    stack_print(*list_a, *list_b);
+    clear_list(&pivot);
+}
+
+void sort_result(List **list_a, int max)
+{
+    stack_print(*list_a, *list_a);
+    // if((*list_a)->prev->num < (*list_a)->num)
+    //     print_with_swap(*list_a, "sa");
+    if(max == 3)
+    {
+        if((*list_a)->num > (*list_a)->next->num)
+            print_with_swap(*list_a, "sa");
+        print_with_rotate(list_a, "ra");
+        if((*list_a)->num > (*list_a)->next->num)
+            print_with_swap(*list_a, "sa");
+        print_with_reverse_rotate(list_a, "rra");
+        if((*list_a)->num > (*list_a)->next->num)
+            print_with_swap(*list_a, "sa");
+        print_with_rotate(list_a, "ra");
+        print_with_rotate(list_a, "ra");
+        print_with_rotate(list_a, "ra");
+        stack_print(*list_a, *list_a);
+        return;
+    }
+    else if(max == 2)
+    {
+        if((*list_a)->num > (*list_a)->next->num)
+            print_with_swap(*list_a, "sa");
+        print_with_rotate(list_a, "ra");
+        print_with_rotate(list_a, "ra");
+        stack_print(*list_a, *list_a);
+        return;
+    }
+    else if(max == 1)
+    {
+        print_with_rotate(list_a, "ra");
+        stack_print(*list_a, *list_a);
+        return;
+    }
+    while(max > 0)
+    {
+        print_with_rotate(list_a, "ra");
+        --max;
+    }
+    stack_print(*list_a, *list_a);
+}
+// 정렬 후 조정없는 버전
+void my_quick_dual_fix(List **list_a, List **list_b, int max)
+{
+    if(max <= 2)
+    {
+        if((*list_a)->num > (*list_a)->next->num)
+            print_with_swap(*list_a, "sa");
+        return;
+    }
+    printf("max: %d\n", max);
+
+    // 피봇. 흔히 중간값으로 잡으려고하지만 사실 큰 의미 없음. 그냥 빨리잡히거나 다루기 편한거 짚으면 됨
+    reset_node_index_len(*list_a, max);
+    List *pivot = NULL;
+    find_center_node(*list_a, max, 2, &pivot); 
+    int i = 0;
+    int revert = 0;
+    int sec1_len = 0;
+    int sec2_len = 0;
+    int miss = 0;
+    
+    stack_print(*list_a, *list_b);
+    i = seek_center_node(*list_a, pivot->index, max);
+    revert -= i;
+    while(i != 0)
+    {
+        // stack_print(*list_a, *list_b);
+        if(i < 0)
+        {
+            print_with_reverse_rotate(list_a, "rra");
+            ++i;
+        }
+        else
+        {
+            print_with_rotate(list_a, "ra");
+            --i;
+        }
+    }
+    print_with_push(list_b, list_a, "pb");
+    stack_print(*list_a, *list_b);
+    i = seek_center_node(*list_a, pivot->next->index, max-1);
+    revert -= i;
+    while(i != 0)
+    {
+        // stack_print(*list_a, *list_b);
+        if(i < 0)
+        {
+            print_with_reverse_rotate(list_a, "rra");
+            ++i;
+        }
+        else
+        {
+            print_with_rotate(list_a, "ra");
+            --i;
+        }
+    }
+    print_with_push(list_b, list_a, "pb");
+    stack_print(*list_a, *list_b);
+
+
+    stack_print(*list_a, *list_b);
+    while(revert != 0)
+    {
+        // stack_print(*list_a, *list_b);
+        if(revert < 0)
+        {
+            print_with_reverse_rotate(list_a, "rra");
+            ++revert;
+        }
+        else
+        {
+            print_with_rotate(list_a, "ra");
+            --revert;
+        }
+    }
+
+    print_with_push(list_a, list_b, "pa");
+    print_with_push(list_a, list_b, "pa");
+    print_with_rotate(list_a, "ra");
+    print_with_rotate(list_a, "ra");
+
+    stack_print(*list_a, *list_b);
+
+    
+    i = 0;
+    while(i < max-2)
+    {
+        // stack_print(*list_a, *list_b);
+        if(count_compare() && pivot->num > (*list_a)->num)
+        {
+            print_with_push(list_b, list_a, "pb");
+            ++sec2_len;
+        }
+        else if(count_compare() && pivot->next->num > (*list_a)->num
+        && pivot->num != (*list_a)->num)
+        {
+            print_with_push(list_b, list_a, "pb");
+            ++sec1_len;
+        }
+        else
+        {
+            // printf("miss: %d > %d\n",pivot , (*list_a)->num);
+            print_with_rotate(list_a, "ra");
+            ++miss;
+        }
+        ++i;
+        // stack_print(*list_a, *list_b);
+    }
+
+    while(miss > 0)
+    {
+        print_with_reverse_rotate(list_a, "rra");
+        --miss;
+    }
+
+    stack_print(*list_a, *list_b);
+
+    print_with_reverse_rotate(list_a, "rra");
+    i = 0;
+    while(i < sec1_len)
+    {
+        if(pivot->next->num > (*list_b)->num && pivot->num < (*list_b)->num)
         {
             print_with_push(list_a, list_b, "pa");
             ++i;
@@ -270,17 +547,41 @@ void my_quick_dual(List **list_a, List **list_b, int max)
             print_with_rotate(list_b, "rb");
         }
     }
-    // stack_print(*list_a, *list_b);
 
-    my_quick_dual(list_a, list_b, sec2_len);
-    if(pivot2 == (*list_a)->num)
-        print_with_rotate(list_a, "ra");
+    stack_print(*list_a, *list_b);
 
-    // stack_print(*list_a, *list_b);
+    // 정렬만하고 넘기면 안됨
+    my_quick_dual_fix(list_a, list_b, sec1_len);
+    stack_print(*list_a, *list_b);
+
+    print_with_reverse_rotate(list_a, "rra");
+    i = 0;
+    while(i < sec2_len)
+    {
+        if(pivot->num > (*list_b)->num)
+        {
+            print_with_push(list_a, list_b, "pa");
+            ++i;
+        }
+        else
+        {
+            print_with_rotate(list_b, "rb");
+        }
+        stack_print(*list_a, *list_b);
+    }
+
+    stack_print(*list_a, *list_b);
+
+    // 정렬하고 앞에꺼까지 넘겨야 함.
+    my_quick_dual_fix(list_a, list_b, sec2_len);
+
+    stack_print(*list_a, *list_b);
 
     my_quick_dual(list_a, list_b, max - (sec1_len + sec2_len + 2));
+    stack_print(*list_a, *list_b);
+    clear_list(&pivot);
 }
-*/
+
 void my_quick_base(List **list_a, List **list_b, int max)
 {
     printf("max: %d\n", max);
@@ -299,13 +600,6 @@ void my_quick_base(List **list_a, List **list_b, int max)
         print_with_rotate(list_a, "ra");
         return;
     }
-    // else if(max == 2)
-    // {
-    //     if((*list_a)->num > (*list_a)->next->num)
-    //         print_with_swap(*list_a, "sa");
-    //     print_with_rotate(list_a, "ra");
-    //     return;
-    // }
     else if(max <= 1)
     {
         print_with_rotate(list_a, "ra");
@@ -314,7 +608,8 @@ void my_quick_base(List **list_a, List **list_b, int max)
 
     // 피봇. 흔히 중간값으로 잡으려고하지만 사실 큰 의미 없음. 그냥 빨리잡히거나 다루기 편한거 짚으면 됨
     reset_node_index_len(*list_a, max);
-    List *pivot = find_center_node(*list_a, max, 1); 
+    List *pivot = NULL;
+    find_center_node(*list_a, max, 1, &pivot); 
     int i = 0;
     int b_len = 0;
     int miss = 0;
@@ -358,9 +653,66 @@ void my_quick_base(List **list_a, List **list_b, int max)
     stack_print(*list_a, *list_b);
 
     my_quick_base(list_a, list_b, max - b_len);
-    free(pivot);
 
     stack_print(*list_a, *list_b);
+    clear_list(&pivot);
+}
+
+void my_quick_base_fix(List **list_a, List **list_b, int max)
+{
+    printf("max: %d\n", max);
+    if(max <= 2)
+        return;
+    // 피봇. 흔히 중간값으로 잡으려고하지만 사실 큰 의미 없음. 그냥 빨리잡히거나 다루기 편한거 짚으면 됨
+    reset_node_index_len(*list_a, max);
+    List *pivot = NULL;
+    find_center_node(*list_a, max, 1, &pivot); 
+    int i = 0;
+    int b_len = 0;
+    int miss = 0;
+    
+    i = 0;
+    while(i < max)
+    {
+        // stack_print(*list_a, *list_b);
+        if(count_compare() && pivot->num > (*list_a)->num)
+        {
+            print_with_push(list_b, list_a, "pb");
+            ++b_len;
+        }
+        else
+        {
+            // printf("miss: %d > %d\n",pivot , (*list_a)->num);
+            print_with_rotate(list_a, "ra");
+            ++miss;
+        }
+        ++i;
+        // stack_print(*list_a, *list_b);
+    }
+    while(miss > 0)
+    {
+        print_with_reverse_rotate(list_a, "rra");
+        --miss;
+    }
+    stack_print(*list_a, *list_b);
+
+    i = 0;
+    while(i < b_len)
+    {
+        print_with_push(list_a, list_b, "pa");
+        ++i;
+    }
+
+    stack_print(*list_a, *list_b);
+
+    my_quick_base_fix(list_a, list_b, b_len);
+
+    stack_print(*list_a, *list_b);
+
+    my_quick_base_fix(list_a, list_b, max - b_len);
+
+    stack_print(*list_a, *list_b);
+    clear_list(&pivot);
 }
 
 /*퀵 정렬
