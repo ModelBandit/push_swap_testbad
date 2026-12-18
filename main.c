@@ -26,9 +26,9 @@ int main(int argc, char **argv)
     // 대충 그냥 컴파일 때렸다는 뜻
     if(argc == 1)
     {
-        list_a = build_List(build_number_array(NUM_ARR), NUM_ARR);
+        // list_a = build_List(build_number_array(NUM_ARR), NUM_ARR);
         // list_a = build_List(build_number_order(0, NUM_ARR), NUM_ARR);
-        // list_a = build_List(quick_inverse(NUM_ARR, MAIN_PIVOT), NUM_ARR);
+        list_a = build_List(quick_inverse(NUM_ARR, 2), NUM_ARR);
         // int num_arr[] = {
         //     500, 499, 399, 401, 403, 405, 407, 409,
         //     411, 413, 415, 417, 419, 421, 423, 425,
